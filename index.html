@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pós-Graduação em Piano Popular | FETES — Polo Alpha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --blue-deep: #0a1a3a;
+            --blue-royal: #1e3a8a;
+            --blue-primary: #2563eb;
+            --blue-cyan: #06b6d4;
+            --blue-light: #e0f2fe;
+            --blue-glow: #0ea5e9;
+            --accent-gold: #f59e0b;
+            --accent-gold-light: #fcd34d;
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-300: #cbd5e1;
+            --gray-600: #475569;
+            --gray-800: #1e293b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--off-white);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== SLIDE CONTAINER ===== */
+        .slide {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+        }
+
+        .slide-inner {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== SLIDE 1: HERO ===== */
+        .slide-hero {
+            background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-royal) 50%, var(--blue-primary) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .slide-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="80" cy="70" r="1.5" fill="%23ffffff" opacity="0.08"/><circle cx="50" cy="50" r="0.8" fill="%23ffffff" opacity="0.12"/><circle cx="90" cy="30" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="10" cy="80" r="1.2" fill="%23ffffff" opacity="0.08"/></svg>');
+            background-size: 200px 200px;
+            animation: floatBg 20s linear infinite;
+        }
+
+        @keyframes floatBg {
+            0% { background-position: 0 0; }
+            100% { background-position: 200px 200px; }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: var(--accent-gold-light);
+        }
+
+        .hero-title {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-title span {
+            display: block;
+            font-size: 0.6em;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: 10px;
+            color: var(--accent-gold-light);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat i {
+            font-size: 2rem;
+            color: var(--accent-gold-light);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .hero-stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .hero-stat-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-institution {
+            margin-top: 40px;
+            padding: 20px 40px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-institution h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .hero-institution p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* ===== SLIDE 2: PROBLEMA ===== */
+        .slide-problem {
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-cyan));
+            color: var(--white);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 800;
+            color: var(--blue-deep);
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .problem-card {
+            background: var(--white);
+            border: 2px solid var(--gray-100);
+            border-radius: 20px;
+            padding: 32px 28px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--blue-primary), var(--blue-cyan));
+        }
+
+        .problem-card:hover {
+            border-color: var(--blue-primary);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(30, 58, 138, 0.1);
+        }
+
+        .problem-card i {
+            font-size: 2rem;
+            color: var(--blue-primary);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .problem-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--blue-deep);
+            margin-bottom: 10px;
+        }
+
+        .problem-card p {
+            font-size: 0.95rem;
+            color: var(--gray-600);
+        }
+
+        /* ===== SLIDE 3: PUBLICO ===== */
+        .slide-audience {
+            background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-royal) 100%);
+            color: var(--white);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .audience-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .audience-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
+            border-color: var(--accent-gold);
+        }
+
+        .audience-card i {
+            font-size: 2.2rem;
+            color: var(--accent-gold-light);
+            margin-bottom: 14px;
+        }
+
+        .audience-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* ===== SLIDE 4: VALOR ===== */
+        .slide-value {
+            background: var(--off-white);
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .value-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 36px 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(30, 58, 138, 0.12);
+        }
+
+        .value-number {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--blue-light);
+            opacity: 0.5;
+        }
+
+        .value-card i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .value-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--blue-deep);
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            font-size: 0.95rem;
+            color: var(--gray-600);
+        }
+
+        /* ===== SLIDE 5: DISCIPLINAS ===== */
+        .slide-disciplines {
+            background: var(--white);
+        }
+
+        .disciplines-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .disciplines-table thead {
+            background: linear-gradient(135deg, var(--blue-royal), var(--blue-primary));
+            color: var(--white);
+        }
+
+        .disciplines-table th {
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .disciplines-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 0.95rem;
+        }
+
+        .disciplines-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .disciplines-table tbody tr:hover {
+            background: var(--blue-light);
+        }
+
+        .disciplines-table td:first-child {
+            font-weight: 700;
+            color: var(--blue-primary);
+            width: 60px;
+        }
+
+        .disciplines-table td:nth-child(2) {
+            font-weight: 600;
+            color: var(--blue-deep);
+        }
+
+        .disciplines-table td:nth-child(3) {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .disciplines-table td:last-child {
+            color: var(--blue-royal);
+            font-weight: 600;
+        }
+
+        /* ===== SLIDE 6: DOCENTES ===== */
+        .slide-faculty {
+            background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-royal) 100%);
+            color: var(--white);
+        }
+
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .faculty-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 32px 28px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .faculty-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
+            border-color: var(--accent-gold);
+        }
+
+        .faculty-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .faculty-icon i {
+            font-size: 1.4rem;
+            color: var(--blue-deep);
+        }
+
+        .faculty-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .faculty-title {
+            font-size: 0.85rem;
+            color: var(--accent-gold-light);
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .faculty-card p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        /* ===== SLIDE 7: DIFERENCIAIS ===== */
+        .slide-differentials {
+            background: var(--off-white);
+        }
+
+        .differentials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .diff-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 28px 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+
+        .diff-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(30, 58, 138, 0.1);
+        }
+
+        .diff-icon {
+            min-width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .diff-icon i {
+            font-size: 1.1rem;
+            color: var(--white);
+        }
+
+        .diff-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--blue-deep);
+            margin-bottom: 6px;
+        }
+
+        .diff-card p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        /* ===== SLIDE 8: MERCADO ===== */
+        .slide-market {
+            background: var(--white);
+        }
+
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .market-card {
+            background: linear-gradient(135deg, var(--blue-light), var(--white));
+            border: 2px solid var(--blue-light);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .market-card:hover {
+            border-color: var(--blue-primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(30, 58, 138, 0.1);
+        }
+
+        .market-card i {
+            font-size: 1.8rem;
+            color: var(--blue-primary);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .market-card h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--blue-deep);
+        }
+
+        /* ===== SLIDE 9: PROVA SOCIAL ===== */
+        .slide-social {
+            background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-royal) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .social-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin: 50px 0;
+        }
+
+        .social-stat {
+            text-align: center;
+        }
+
+        .social-stat i {
+            font-size: 3rem;
+            color: var(--accent-gold-light);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .social-stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--white);
+            display: block;
+        }
+
+        .social-stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        .social-cta {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 16px 36px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--blue-deep);
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+        }
+
+        /* ===== SLIDE 10: INVESTIMENTO ===== */
+        .slide-investment {
+            background: var(--off-white);
+            text-align: center;
+        }
+
+        .investment-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--blue-deep);
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .investment-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .investment-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px 36px;
+            min-width: 300px;
+            max-width: 380px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .investment-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(30, 58, 138, 0.15);
+        }
+
+        .investment-card.featured {
+            border: 3px solid var(--accent-gold);
+            transform: scale(1.05);
+        }
+
+        .investment-card.featured:hover {
+            transform: scale(1.05) translateY(-8px);
+        }
+
+        .investment-card.featured::after {
+            content: 'MELHOR CUSTO-BENEFÍCIO';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--blue-deep);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .investment-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-600);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .investment-price {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--blue-deep);
+            margin-bottom: 8px;
+        }
+
+        .investment-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--gray-600);
+        }
+
+        .investment-desc {
+            font-size: 0.95rem;
+            color: var(--gray-600);
+            margin-bottom: 24px;
+        }
+
+        .investment-divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-cyan));
+            border-radius: 4px;
+            margin: 0 auto 24px;
+        }
+
+        .investment-features {
+            list-style: none;
+            text-align: left;
+        }
+
+        .investment-features li {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .investment-features li:last-child {
+            border-bottom: none;
+        }
+
+        .investment-features li i {
+            color: var(--blue-primary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== SLIDE 11: CTA FINAL ===== */
+        .slide-cta {
+            background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-royal) 50%, var(--blue-primary) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .slide-cta::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="30" cy="40" r="0.8" fill="%23ffffff" opacity="0.08"/><circle cx="70" cy="20" r="1.2" fill="%23ffffff" opacity="0.06"/><circle cx="50" cy="70" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="10" cy="60" r="0.6" fill="%23ffffff" opacity="0.08"/><circle cx="90" cy="80" r="0.9" fill="%23ffffff" opacity="0.07"/></svg>');
+            background-size: 200px 200px;
+        }
+
+        .cta-title {
+            font-size: clamp(1.8rem, 3.5vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .cta-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--blue-deep);
+            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
+        }
+
+        .cta-btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(245, 158, 11, 0.5);
+        }
+
+        .cta-btn-secondary {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: var(--white);
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-btn-secondary:hover {
+            background: rgba(255,255,255,0.25);
+            border-color: var(--white);
+        }
+
+        .cta-warning {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 28px;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fca5a5;
+        }
+
+        .cta-contacts {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .cta-contact {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .cta-contact i {
+            font-size: 1.2rem;
+            color: var(--accent-gold-light);
+        }
+
+        /* ===== FLOATING BUTTON ===== */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 8px 40px rgba(37, 211, 102, 0.7); }
+        }
+
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            .slide { min-height: auto; padding: 40px 20px; page-break-after: always; }
+            .floating-whatsapp { display: none !important; }
+            .cta-btn, .social-cta { color: var(--blue-deep) !important; }
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .slide { padding: 60px 16px; }
+            .hero-stats { gap: 24px; }
+            .hero-stat i { font-size: 1.5rem; }
+            .hero-stat-number { font-size: 1.4rem; }
+            .investment-cards { gap: 20px; }
+            .investment-card { min-width: auto; width: 100%; }
+            .investment-card.featured { transform: none; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .cta-btn { width: 100%; max-width: 320px; justify-content: center; }
+            .disciplines-table { font-size: 0.85rem; }
+            .disciplines-table th, .disciplines-table td { padding: 12px 10px; }
+            .social-stats { gap: 30px; }
+            .social-stat-number { font-size: 2.5rem; }
+            .cta-contacts { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: HERO -->
+    <section class="slide slide-hero">
+        <div class="slide-inner">
+            <div class="hero-badge">🎹 Pós-Graduação em Piano Popular</div>
+            <h1 class="hero-title">
+                Domine a Linguagem do Piano Popular
+                <span>Eleve sua performance, amplie sua carreira e transforme sua música</span>
+            </h1>
+            <p class="hero-subtitle">
+                Formação de excelência em piano popular, jazz, MPB, blues e pop. 
+                Aulas ao vivo + gravadas, certificação MEC e metodologia prática voltada para o mercado musical.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <i class="fas fa-clock"></i>
+                    <div class="hero-stat-number">360h</div>
+                    <div class="hero-stat-label">Carga Horária</div>
+                </div>
+                <div class="hero-stat">
+                    <i class="fas fa-laptop"></i>
+                    <div class="hero-stat-number">EAD</div>
+                    <div class="hero-stat-label">100% Online</div>
+                </div>
+                <div class="hero-stat">
+                    <i class="fas fa-certificate"></i>
+                    <div class="hero-stat-number">MEC</div>
+                    <div class="hero-stat-label">Certificação</div>
+                </div>
+                <div class="hero-stat">
+                    <i class="fas fa-users"></i>
+                    <div class="hero-stat-number">10.000+</div>
+                    <div class="hero-stat-label">Alunos Certificados</div>
+                </div>
+            </div>
+            <div class="hero-institution">
+                <h3>🏛️ Faculdade de Educação e Tecnologia do Espírito Santo</h3>
+                <p>Polo Alpha — Matrículas Abertas | Início Imediato</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: DOR DO MERCADO -->
+    <section class="slide slide-problem">
+        <div class="slide-inner">
+            <div class="section-header">
+                <div class="section-tag">O Problema</div>
+                <h2 class="section-title">Por que este curso existe?</h2>
+                <p class="section-subtitle">O mercado musical exige pianistas cada vez mais preparados. E a formação tradicional deixa lacunas que limitam sua carreira.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <i class="fas fa-guitar"></i>
+                    <h3>Falta de formação específica</h3>
+                    <p>A maioria dos cursos de piano foca no erudito, deixando de lado as técnicas e linguagens do universo popular.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-music"></i>
+                    <h3>Dificuldade com arranjos</h3>
+                    <p>Muitos pianistas não sabem criar acompanhamentos próprios, dependendo de partituras prontas e limitando sua criatividade.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-microphone-alt"></i>
+                    <h3>Improvisação travada</h3>
+                    <p>A falta de domínio das escalas, modos e padrões harmônicos impede que o pianista se solte no palco e no estúdio.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Desconexão com o mercado</h3>
+                    <p>Cursos teóricos demais e prática de menos. O pianista se forma sem saber como atuar profissionalmente no mundo real.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-list-music"></i>
+                    <h3>Repertório limitado</h3>
+                    <p>Sem conhecimento profundo de MPB, jazz, blues e pop, o pianista fica restrito a poucos estilos e oportunidades.</p>
+                </div>
+                <div class="problem-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Sem mentorias de especialistas</h3>
+                    <p>Falta acesso a professores que realmente atuam no mercado e dominam as linguagens do piano popular.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 3: PÚBLICO-ALVO -->
+    <section class="slide slide-audience">
+        <div class="slide-inner">
+            <div class="section-header">
+                <div class="section-tag">Para quem é</div>
+                <h2 class="section-title" style="color: var(--white);">Este curso foi feito para você</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Seja qual for seu nível ou área de atuação, a Pós-Graduação em Piano Popular vai elevar seu patamar.</p>
+            </div>
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <i class="fas fa-music"></i>
+                    <h3>Pianistas Profissionais</h3>
+                </div>
+                <div class="audience-card">
+                    <i class="fas fa-keyboard"></i>
+                    <h3>Pianistas Iniciantes e Intermediários</h3>
+                </div>
+                <div class="audience-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Professores de Piano</h3>
+                </div>
+                <div class="audience-card">
+                    <i class="fas fa-guitar"></i>
+                    <h3>Tecladistas</h3>
+                </div>
+                <div class="audience-card">
+                    <i class="fas fa-church"></i>
+                    <h3>Músicos de Igrejas</h3>
+                </div>
+                <div class="audience-card">
+                    <i class="fas fa-sliders-h"></i>
+                    <h3>Arranjadores</h3>
+                </div>
+                <div class="audience-card">
+                    <i class="fas fa-pen-fancy"></i>
+                    <h3>Compositores</h3>
+                </div>
+                <div class="audience-card">
+                    <i class="fas fa-headphones"></i>
+                    <h3>Produtores Musicais</h3>
+                </div>
+                <div class="audience-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Estudantes de Música</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: O QUE VOCÊ VAI APRENDER -->
+    <section class="slide slide-value">
+        <div class="slide-inner">
+            <div class="section-header">
+                <div class="section-tag">Conteúdo</div>
+                <h2 class="section-title">O que você vai aprender</h2>
+                <p class="section-subtitle">Competências práticas e teóricas que você levará para o palco, o estúdio e a sala de aula.</p>
+            </div>
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="value-number">01</div>
+                    <i class="fas fa-music"></i>
+                    <h3>Harmonia Aplicada ao Piano Popular</h3>
+                    <p>Domínio do campo harmônico, progressões, cadências e modulações aplicadas aos estilos populares.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-number">02</div>
+                    <i class="fas fa-microphone-alt"></i>
+                    <h3>Improvisação e Criação Musical</h3>
+                    <p>Escalas, modos gregos, técnicas de solo e desenvolvimento de fraseado musical com liberdade.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-number">03</div>
+                    <i class="fas fa-sliders-h"></i>
+                    <h3>Técnicas Modernas de Acompanhamento</h3>
+                    <p>Voicings, padrões rítmicos, acompanhamento para cantores e bandas, e leitura de cifras.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-number">04</div>
+                    <i class="fas fa-layer-group"></i>
+                    <h3>Arranjo e Rearmonização</h3>
+                    <p>Crie arranjos originais para piano, explore novas sonoridades e rearmonize standards com criatividade.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-number">05</div>
+                    <i class="fas fa-globe-americas"></i>
+                    <h3>Linguagem dos Principais Estilos</h3>
+                    <p>Jazz, MPB, bossa nova, blues, pop e mais. Entenda a gramática de cada estilo e aplicação prática.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-number">06</div>
+                    <i class="fas fa-theater-masks"></i>
+                    <h3>Leitura, Interpretação e Performance</h3>
+                    <p>Desenvolva recursos pianísticos para atuação profissional em palco, estúdio e ensino.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: DISCIPLINAS + CRONOGRAMA -->
+    <section class="slide slide-disciplines">
+        <div class="slide-inner">
+            <div class="section-header">
+                <div class="section-tag">Grade Curricular</div>
+                <h2 class="section-title">Disciplinas e Cronograma Oficial</h2>
+                <p class="section-subtitle">12 módulos + Workshop Inaugural + Horas Complementares + TCC. Formação completa e progressiva.</p>
+            </div>
+            <table class="disciplines-table">
+                <thead>
+                    <tr>
+                        <th>Nº</th>
+                        <th>Módulo / Disciplina</th>
+                        <th>Data</th>
+                        <th>Docente</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: linear-gradient(90deg, #fef3c7, #fffbeb);">
+                        <td><i class="fas fa-star" style="color: var(--accent-gold);"></i></td>
+                        <td><strong>AULA INAUGURAL — Workshop</strong></td>
+                        <td>Já disponível</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Linguagem Musical</td>
+                        <td>Já disponível</td>
+                        <td>Prof. Esp. Huitlan Plácido</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>História da Canção Brasileira</td>
+                        <td>Já disponível</td>
+                        <td>Prof. Esp. Ábner Calil</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Rítmica</td>
+                        <td>14/06/2026</td>
+                        <td>Prof. Esp. Huitlan Plácido</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Arranjo Musical</td>
+                        <td>01/08/2026</td>
+                        <td>Prof. Ms. Thiago Ueda</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Campo Harmônico: harmonia tradicional e funcional</td>
+                        <td>13/09/2026</td>
+                        <td>Prof. Dr. Alexandre Frietz</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Modos Gregos e Escalas Musicais para Improvisação</td>
+                        <td>03/10/2026</td>
+                        <td>Prof. Ms. Thiago Ueda</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Metodologia da Pesquisa</td>
+                        <td>07/11/2026</td>
+                        <td>Prof. Dr. Felipe Salles</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Prática II — Bossa Nova e MPB: conceitos e técnicas</td>
+                        <td>06/12/2026</td>
+                        <td>Prof. Ms. Thiago Ueda</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Prática III — Jazz e improvisação: conceitos e técnicas</td>
+                        <td>20/02/2027</td>
+                        <td>Prof. Ms. Thiago Ueda</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Prática IV — Ornamentos: conceitos e técnicas</td>
+                        <td>20/04/2027</td>
+                        <td>Prof. Ms. Thiago Ueda</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>Metodologia da Pesquisa</td>
+                        <td>14/05/2027</td>
+                        <td>Prof. Dr. Felipe Salles</td>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, #dbeafe, #eff6ff);">
+                        <td>12</td>
+                        <td><strong>Entrega Projeto Final — TCC</strong></td>
+                        <td>16/06/2027</td>
+                        <td>Profa. Esp. Alpha Nascimento</td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td>Horas Complementares e TCC</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="text-align: center; margin-top: 24px; font-size: 0.9rem; color: var(--gray-600);">
+                <i class="fas fa-info-circle" style="color: var(--blue-primary);"></i>
+                Aulas já disponíveis + Aulas ao vivo + Horas Complementares + Produção de Artigo
+            </p>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: CORPO DOCENTE -->
+    <section class="slide slide-faculty">
+        <div class="slide-inner">
+            <div class="section-header">
+                <div class="section-tag" style="background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light)); color: var(--blue-deep);">Autoridade</div>
+                <h2 class="section-title" style="color: var(--white);">Corpo Docente</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Professores atuantes, especialistas e com sólida formação acadêmica no universo do piano popular.</p>
+            </div>
+            <div class="faculty-grid">
+                <div class="faculty-card">
+                    <div class="faculty-icon"><i class="fas fa-music"></i></div>
+                    <h3>Prof. Esp. Huitlan Plácido</h3>
+                    <div class="faculty-title">Especialista</div>
+                    <p>Linguagem Musical e Rítmica. Formação técnica sólida com foco na fundação teórica e prática do pianista popular.</p>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>Prof. Esp. Ábner Calil</h3>
+                    <div class="faculty-title">Especialista</div>
+                    <p>História da Canção Brasileira. Expertise em MPB, samba, bossa nova e a trajetória dos grandes compositores brasileiros.</p>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-icon"><i class="fas fa-sliders-h"></i></div>
+                    <h3>Prof. Ms. Thiago Ueda</h3>
+                    <div class="faculty-title">Mestre</div>
+                    <p>Arranjo Musical, Escalas para Improvisação, Bossa Nova, MPB, Jazz e Ornamentos. Ampla experiência prática e pedagógica.</p>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-icon"><i class="fas fa-wave-square"></i></div>
+                    <h3>Prof. Dr. Alexandre Frietz</h3>
+                    <div class="faculty-title">Doutor</div>
+                    <p>Campo Harmônico: harmonia tradicional e funcional. Pesquisador e docente com profundo conhecimento em teoria musical aplicada.</p>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-icon"><i class="fas fa-search"></i></div>
+                    <h3>Prof. Dr. Felipe Salles</h3>
+                    <div class="faculty-title">Doutor</div>
+                    <p>Metodologia da Pesquisa. Orientação acadêmica para produção do artigo científico e desenvolvimento do TCC com rigor.</p>
+                </div>
+                <div class="faculty-card">
+                    <div class="faculty-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Profa. Esp. Alpha Nascimento</h3>
+                    <div class="faculty-title">Especialista</div>
+                    <p>Orientação do Projeto Final — TCC. Acompanhamento na finalização do trabalho de conclusão e entrega do artigo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: DIFERENCIAIS -->
+    <section class="slide slide-differentials">
+        <div class="slide-inner">
+            <div class="section-header">
+                <div class="section-tag">Por que escolher</div>
+                <h2 class="section-title">Diferenciais do Curso</h2>
+                <p class="section-subtitle">Tudo que você precisa para uma formação completa, prática e reconhecida no mercado.</p>
+            </div>
+            <div class="differentials-grid">
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-video"></i></div>
+                    <div>
+                        <h3>Aulas ao vivo</h3>
+                        <p>Interação direta com professores, tirar dúvidas em tempo real e networking com colegas.</p>
+                    </div>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-play-circle"></i></div>
+                    <div>
+                        <h3>Aulas gravadas 24 horas</h3>
+                        <p>Assista quando e onde quiser. Reveja conteúdos, pause e estude no seu ritmo.</p>
+                    </div>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div>
+                        <h3>Flexibilidade total</h3>
+                        <p>Estude no seu tempo. Concilie trabalho, estudos e vida pessoal sem perder qualidade.</p>
+                    </div>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-certificate"></i></div>
+                    <div>
+                        <h3>Certificação reconhecida pelo MEC</h3>
+                        <p>Diploma válido em todo o Brasil. Currículo fortalecido e credibilidade profissional.</p>
+                    </div>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-briefcase"></i></div>
+                    <div>
+                        <h3>Formação prática voltada ao mercado</h3>
+                        <p>Conteúdo aplicável imediatamente. O que você aprende na aula, usa no palco no mesmo dia.</p>
+                    </div>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-users"></i></div>
+                    <div>
+                        <h3>Professores atuantes na área</h3>
+                        <p>Aprenda com quem realmente vive a música. Docentes que tocam, arranjam e ensinam.</p>
+                    </div>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-sync-alt"></i></div>
+                    <div>
+                        <h3>Conteúdo atualizado e aplicável</h3>
+                        <p>Grade curricular alinhada com as demandas do mercado musical contemporâneo.</p>
+                    </div>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-network-wired"></i></div>
+                    <div>
+                        <h3>Networking nacional</h3>
+                        <p>Conecte-se com músicos de todo o Brasil. Troque experiências, oportunidades e parcerias.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 8: MERCADO DE ATUAÇÃO -->
+    <section class="slide slide-market">
+        <div class="slide-inner">
+            <div class="section-header">
+                <div class="section-tag">Carreira</div>
+                <h2 class="section-title">Mercado de Atuação</h2>
+                <p class="section-subtitle">Com a Pós-Graduação em Piano Popular, você estará pronto para atuar em diversas frentes do mercado musical.</p>
+            </div>
+            <div class="market-grid">
+                <div class="market-card">
+                    <i class="fas fa-music"></i>
+                    <h3>Pianista Profissional</h3>
+                </div>
+                <div class="market-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Professor de Piano</h3>
+                </div>
+                <div class="market-card">
+                    <i class="fas fa-keyboard"></i>
+                    <h3>Tecladista</h3>
+                </div>
+                <div class="market-card">
+                    <i class="fas fa-church"></i>
+                    <h3>Igrejas e Ministérios</h3>
+                </div>
+                <div class="market-card">
+                    <i class="fas fa-record-vinyl"></i>
+                    <h3>Estúdios de Gravação</h3>
+                </div>
+                <div class="market-card">
+                    <i class="fas fa-headphones"></i>
+                    <h3>Produção Musical</h3>
+                </div>
+                <div class="market-card">
+                    <i class="fas fa-sliders-h"></i>
+                    <h3>Arranjo Musical</h3>
+                </div>
+                <div class="market-card">
+                    <i class="fas fa-compass"></i>
+                    <h3>Direção Musical</h3>
+                </div>
+                <div class="market-card">
+                    <i class="fas fa-theater-masks"></i>
+                    <h3>Projetos Artísticos</h3>
+                </div>
+                <div class="market-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Eventos e Shows</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 9: PROVA SOCIAL -->
+    <section class="slide slide-social">
+        <div class="slide-inner">
+            <div class="section-header">
+                <div class="section-tag" style="background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light)); color: var(--blue-deep);">Prova Social</div>
+                <h2 class="section-title" style="color: var(--white);">Já são mais de 10 mil alunos certificados</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Uma comunidade de músicos que transformaram suas carreiras com a FETES.</p>
+            </div>
+            <div class="social-stats">
+                <div class="social-stat">
+                    <i class="fas fa-user-graduate"></i>
+                    <span class="social-stat-number">10.000+</span>
+                    <div class="social-stat-label">Alunos Certificados</div>
+                </div>
+                <div class="social-stat">
+                    <i class="fas fa-certificate"></i>
+                    <span class="social-stat-number">MEC</span>
+                    <div class="social-stat-label">Certificação Nacional</div>
+                </div>
+                <div class="social-stat">
+                    <i class="fas fa-star"></i>
+                    <span class="social-stat-number">4.9</span>
+                    <div class="social-stat-label">Avaliação Média</div>
+                </div>
+            </div>
+            <a href="https://www.instagram.com/stories/highlights/18031168967084663/" target="_blank" class="social-cta">
+                <i class="fab fa-instagram"></i> Ver Depoimentos dos Alunos
+            </a>
+        </div>
+    </section>
+
+    <!-- SLIDE 10: INVESTIMENTO -->
+    <section class="slide slide-investment">
+        <div class="slide-inner">
+            <div class="section-header">
+                <div class="investment-badge">🔥 Condição Especial de Matrícula</div>
+                <h2 class="section-title">Investimento</h2>
+                <p class="section-subtitle">Uma formação de 360 horas, com aulas ao vivo, gravadas, certificação MEC e professores especialistas. Escolha a melhor opção para você.</p>
+            </div>
+            <div class="investment-cards">
+                <div class="investment-card">
+                    <h3>Parcelado</h3>
+                    <div class="investment-price">R$ 305<span>/mês</span></div>
+                    <p class="investment-desc">1 + 12 parcelas</p>
+                    <div class="investment-divider"></div>
+                    <ul class="investment-features">
+                        <li><i class="fas fa-check"></i> 360 horas de formação</li>
+                        <li><i class="fas fa-check"></i> Aulas ao vivo + gravadas</li>
+                        <li><i class="fas fa-check"></i> Certificação MEC</li>
+                        <li><i class="fas fa-check"></i> Acesso ao Portal do Aluno</li>
+                        <li><i class="fas fa-check"></i> Horas complementares</li>
+                        <li><i class="fas fa-check"></i> TCC com orientação</li>
+                    </ul>
+                </div>
+                <div class="investment-card featured">
+                    <h3>À Vista</h3>
+                    <div class="investment-price">R$ 2.500</div>
+                    <p class="investment-desc">Pagamento único</p>
+                    <div class="investment-divider"></div>
+                    <ul class="investment-features">
+                        <li><i class="fas fa-check"></i> 360 horas de formação</li>
+                        <li><i class="fas fa-check"></i> Aulas ao vivo + gravadas</li>
+                        <li><i class="fas fa-check"></i> Certificação MEC</li>
+                        <li><i class="fas fa-check"></i> Acesso ao Portal do Aluno</li>
+                        <li><i class="fas fa-check"></i> Horas complementares</li>
+                        <li><i class="fas fa-check"></i> TCC com orientação</li>
+                        <li><i class="fas fa-check"></i> <strong>Economize com desconto</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 11: CTA FINAL -->
+    <section class="slide slide-cta">
+        <div class="slide-inner">
+            <h2 class="cta-title">🎹 Transforme sua Performance<br>e Eleve seu Nível Musical</h2>
+            <p class="cta-subtitle">
+                Domine a linguagem do Piano Popular, amplie suas possibilidades profissionais e desenvolva recursos 
+                que fazem a diferença no mercado musical atual.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/c/5511972425302" target="_blank" class="cta-btn cta-btn-primary">
+                    <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+                </a>
+                <a href="https://www.instagram.com/instituto__alpha/" target="_blank" class="cta-btn cta-btn-secondary">
+                    <i class="fab fa-instagram"></i> Ver no Instagram
+                </a>
+            </div>
+            <div class="cta-warning">
+                ⚠️ INÍCIO IMEDIATO — VAGAS LIMITADAS
+            </div>
+            <div class="cta-contacts">
+                <div class="cta-contact">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp: (11) 97242-5302</span>
+                </div>
+                <div class="cta-contact">
+                    <i class="fab fa-instagram"></i>
+                    <span>@instituto__alpha</span>
+                </div>
+                <div class="cta-contact">
+                    <i class="fas fa-envelope"></i>
+                    <span>polo.alpha@fetes.edu.br</span>
+                </div>
+                <div class="cta-contact">
+                    <i class="fas fa-globe"></i>
+                    <span>www.fetes.edu.br</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/c/5511972425302" target="_blank" class="floating-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
